@@ -1,0 +1,50 @@
+version: "3.8"
+services:
+  db:
+    image: mysql:8.0
+    container_name: todo_db
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: todos
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./init_db:/docker-entrypoint-initdb.d:ro
+    networks:
+      - todo-net
+
+  backend:
+    build: ./backend
+    container_name: todo_backend
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_NAME: todos
+      DB_USER: root
+      DB_PASS: password
+    volumes:
+      - ./backend/src:/var/www/html:ro
+    ports:
+      - "8000:80"
+    networks:
+      - todo-net
+
+  frontend:
+    build: ./frontend
+    container_name: todo_frontend
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend/dist:/usr/share/nginx/html:ro
+      - ./frontend/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "8080:80"
+    networks:
+      - todo-net
+
+volumes:
+  db_data:
+
+networks:
+  todo-net:
+    driver: bridge

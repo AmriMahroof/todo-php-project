@@ -1,0 +1,2 @@
+# Allow PATH_INFO if needed; not strictly required for separate endpoint files.
+RewriteEngine On

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Todo Tasks</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Todo Tasks</h1>
+    <form id="task-form">
+      <input id="title" placeholder="Title" required maxlength="255" />
+      <textarea id="description" placeholder="Description"></textarea>
+      <button type="submit">Add Task</button>
+    </form>
+
+    <h2>Recent tasks (latest 5)</h2>
+    <div id="tasks" class="tasks"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

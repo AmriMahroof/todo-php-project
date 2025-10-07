@@ -1,0 +1,14 @@
+* { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; }
+body { background: #f5f7fb; margin:0; padding:20px; color:#222; }
+.container { max-width:700px; margin:0 auto; background:white; padding:20px; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,0.08); }
+h1 { margin-top:0; }
+form { display:flex; gap:10px; margin-bottom:20px; }
+form input, form textarea { flex:1; padding:10px; border-radius:6px; border:1px solid #ddd; }
+form button { padding:10px 16px; border-radius:6px; border:none; background:#2563eb; color:white; }
+.tasks { display:flex; flex-direction:column; gap:10px; }
+.card { padding:12px; border-radius:8px; border:1px solid #eee; background:linear-gradient(180deg, #fff, #fbfdff); display:flex; justify-content:space-between; align-items:flex-start; }
+.card .meta { max-width:80%; }
+.card h3 { margin:0 0 6px 0; font-size:16px; }
+.card p { margin:0; color:#555; font-size:14px; }
+.done { background:#10b981; color:white; border:none; padding:8px 10px; border-radius:6px; cursor:pointer; }
+.empty { color:#666; }
